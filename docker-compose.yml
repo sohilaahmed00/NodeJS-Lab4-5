@@ -1,0 +1,27 @@
+services:
+  backend:
+    build: .
+    container_name: docker_and_nodejs_lap
+    ports:
+      - 3000:3000
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_PORT=27017
+      - DB_NAME=nodejs_lab3
+    volumes:
+      - .:/app
+    restart: always
+
+  db:
+    image: mongo:6
+    container_name: mongo_db
+    ports:
+      - 27017:27017
+    volumes:
+      - mongo_data:/data/db
+    restart: always
+
+volumes:
+  mongo_data:
